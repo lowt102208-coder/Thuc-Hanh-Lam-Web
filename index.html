@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeAgent Lab — Tự học AI Agent &amp; Vibe Coding theo quy trình: Nhìn rõ rồi mới làm</title>
+  <meta name="description" content="Ngừng gõ prompt theo cảm tính. Học cách làm chủ AI Agent và Vibe Coding bằng quy trình 4 bước thực chiến: xác định đề bài, chốt output, đưa input thật và kiểm tra từng chặng." />
+  <meta property="og:title" content="Tự học AI Agent &amp; Vibe Coding: Đừng viết hay — hãy viết THẬT." />
+  <meta property="og:description" content="Lộ trình tự học, thư viện quy trình 4 bước và phòng cấp cứu lỗi dành cho người muốn biến ý tưởng thành sản phẩm chạy thật." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "VibeAgent Lab",
+    "description": "Trang tự học AI Agent & Vibe Coding theo phương pháp 4 bước: Đề bài, Output, Input thật và Kiểm tra từng chặng."
+  }
+  </script>
+</head>
+<body>
+  <!-- Subtle flowing editorial curve lines matching reference aesthetic -->
+  <div class="bg-curves" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
+      <path d="M-120 260 C 280 120, 620 420, 1080 190 C 1280 90, 1420 140, 1560 220" stroke="rgba(20,19,18,0.06)" stroke-width="1.2"/>
+      <path d="M-80 680 C 340 520, 740 820, 1180 610 C 1340 530, 1460 580, 1540 650" stroke="rgba(255,85,0,0.09)" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <div class="page-shell">
+    <!-- =====================================================================
+         1. TOP NAVIGATION
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="VibeAgent Lab Trang chủ">
+          <span class="brand-mark"><span>VA</span></span>
+          <span>
+            VibeAgent Lab
+            <span class="brand-sub">Nhìn rõ rồi mới làm</span>
+          </span>
+        </a>
+
+        <nav aria-label="Điều hướng chính">
+          <ul class="nav-links">
+            <li><a href="#lo-trinh">Lộ trình</a></li>
+            <li><a href="#quy-trinh">Quy trình 4 bước</a></li>
+            <li><a href="#blueprint">Kho Blueprint</a></li>
+            <li><a href="#phong-cap-cuu">Phòng cấp cứu</a></li>
+            <li><a href="#tao-spec">Công cụ tạo Spec</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#tao-spec" class="btn btn-outline">Bắt đầu bài 1 <span aria-hidden="true">→</span></a>
+          <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer">
+        <ul>
+          <li><a href="#lo-trinh">Lộ trình 4 chặng</a></li>
+          <li><a href="#quy-trinh">Quy trình 4 bước</a></li>
+          <li><a href="#blueprint">Kho Blueprint</a></li>
+          <li><a href="#phong-cap-cuu">Phòng cấp cứu</a></li>
+          <li><a href="#tao-spec">Công cụ tạo Spec</a></li>
+        </ul>
+        <a href="#tao-spec" class="btn btn-primary" style="width:100%;">Viết Spec đầu tiên →</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ===================================================================
+           2. HERO SECTION
+           =================================================================== -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>Dành cho người tự học muốn làm ra sản phẩm thật • Cập nhật 12/2026</span>
+            </div>
+
+            <div class="eyebrow">TỰ HỌC AI AGENT &amp; VIBE CODING</div>
+
+            <h1 class="h1-display">
+              Đừng học thuộc câu lệnh.<br />
+              Hãy điều khiển AI Agent tạo sản phẩm <span class="text-accent">chạy thật.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Hầu hết người mới thất bại với Vibe Coding không phải vì thiếu công cụ, mà vì giao việc cho AI khi chính mình còn chưa nhìn rõ đích đến. Trang web này giúp bạn đi từ ý tưởng mơ hồ đến sản phẩm hoàn chỉnh bằng quy trình 4 bước gọn, thật và kiểm chứng được.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#lo-trinh" class="btn btn-primary">
+                Xem lộ trình 4 chặng <span aria-hidden="true">→</span>
+              </a>
+              <a href="#tao-spec" class="hero-play-link">
+                <span class="btn-circle" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <span>Thử viết Spec đầu tiên</span>
+              </a>
+            </div>
+
+            <p class="hero-micro">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Không cần nhớ cú pháp lập trình. Không cần viết văn hoa mỹ. Chỉ cần viết đúng thứ chỉ bạn mới biết.</span>
+            </p>
+          </div>
+
+          <div class="hero-visual-col">
+            <div class="hero-art-frame">
+              <img
+                src="assets/hero-visual.jpg"
+                alt="Minh họa người kiến tạo điều khiển luồng năng lượng AI Agent"
+                class="hero-art-img"
+                width="720"
+                height="660"
+              />
+              <div class="hero-index-indicator" aria-hidden="true">
+                <span>01</span>
+                <span class="hero-index-line"></span>
+                <span>04</span>
+              </div>
+            </div>
+
+            <!-- Interactive Hero Card: Từ mờ sang rõ -->
+            <div class="hero-demo-card" aria-label="So sánh cách viết yêu cầu cho AI">
+              <div class="demo-tabs" role="tablist">
+                <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-tab="vague">
+                  Cách hay kẹt
+                </button>
+                <button class="demo-tab" type="button" role="tab" aria-selected="false" data-tab="clear">
+                  Quy trình 4 bước
+                </button>
+              </div>
+
+              <div class="demo-pane is-active" data-pane="vague">
+                <blockquote class="demo-quote">
+                  "Làm giúp tôi một trang web học AI thật đẹp, hiện đại, có nhiều tính năng hay ho."
+                </blockquote>
+                <p class="demo-result">
+                  <strong>Kết quả:</strong> AI tự đoán bừa, ra giao diện chung chung, sửa 10 lần vẫn không đúng ý.
+                </p>
+              </div>
+
+              <div class="demo-pane" data-pane="clear">
+                <div class="demo-quote is-clear">
+                  <span><strong>1. Đề bài:</strong> Trang tự học cho người mới hết ngợp khi dùng AI Agent.</span>
+                  <span><strong>2. Output:</strong> Lộ trình 4 chặng + Kho mẫu + Trình tạo Spec copy 1-click.</span>
+                  <span><strong>3. Input:</strong> Giọng văn thực tế, không màu mè; chạy mượt trên mobile.</span>
+                  <span><strong>4. Check:</strong> Nút copy chạy thật, tải được file <code>Quy-trinh.md</code>.</span>
+                </div>
+                <p class="demo-result">
+                  <strong>Kết quả:</strong> Agent hiểu đúng ngay từ vòng 1, làm tới đâu kiểm tới đó.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. MINDSET / ABOUT SECTION (Reference "About Studio" Split)
+           =================================================================== -->
+      <section class="section" aria-labelledby="mindset-heading">
+        <div class="container about-grid">
+          <div class="about-photo-card">
+            <img
+              src="assets/mindset-sun.jpg"
+              alt="Người tự học bước về phía mặt trời cam rực rỡ — biểu tượng của việc nhìn rõ đích đến"
+              loading="lazy"
+            />
+            <div class="about-pill-tag">Triết lý cốt lõi</div>
+          </div>
+
+          <div class="about-content">
+            <svg class="starburst-mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+              <path d="M19 2V36M2 19H36M7 7L31 31M31 7L7 31" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+
+            <div class="eyebrow">TƯ DUY NỀN TẢNG</div>
+            <h2 class="h2-section" id="mindset-heading">
+              Không cần viết hay —<br />
+              chỉ cần viết <span class="text-accent">THẬT.</span>
+            </h2>
+
+            <p class="lead">
+              AI rất giỏi triển khai, nhưng không thể đọc suy nghĩ của bạn. Sự khác biệt giữa người gõ prompt mãi không xong và người dùng Vibe Coding ra sản phẩm trong một buổi tối nằm ở 10 phút chuẩn bị 4 thông tin thật trước khi ra lệnh.
+            </p>
+
+            <div class="stats-row">
+              <div>
+                <div class="stat-value">4 bước</div>
+                <div class="stat-label">Khung chuẩn cho mọi dự án</div>
+              </div>
+              <div>
+                <div class="stat-value">1-click</div>
+                <div class="stat-label">Copy mẫu &amp; xuất file .md</div>
+              </div>
+              <div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Tập trung sản phẩm chạy thật</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. OUTCOMES SHOWCASE (Staggered Studio Cards)
+           =================================================================== -->
+      <section class="section" id="thanh-qua" aria-labelledby="outcomes-heading">
+        <div class="container outcomes-layout">
+          <div class="outcomes-sticky">
+            <div class="eyebrow">BẠN SẼ LÀM ĐƯỢC GÌ?</div>
+            <h2 class="h2-section" id="outcomes-heading">
+              Từ ý tưởng rời rạc đến sản phẩm <span class="text-accent">bấm chạy được.</span>
+            </h2>
+            <p class="lead" style="margin-bottom: 1.75rem;">
+              Mục tiêu của tự học không phải đọc hết tài liệu, mà là có thứ mở ra dùng được ngay trên màn hình. Đây là 4 bài thực hành chuẩn từ dễ đến nâng cao.
+            </p>
+            <a href="#lo-trinh" class="btn btn-outline">Xem toàn bộ lộ trình 4 chặng →</a>
+          </div>
+
+          <div class="outcomes-grid">
+            <article class="outcome-card">
+              <div>
+                <div class="outcome-top">
+                  <div class="outcome-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="3" y1="9" x2="21" y2="9"></line>
+                    </svg>
+                  </div>
+                  <span class="outcome-tag">Chặng 1 • 45 phút • 0% code</span>
+                </div>
+                <h3 class="h3-card" style="margin-top: 1rem;">Landing Page cá nhân / Sản phẩm số</h3>
+                <p style="margin:0; color: var(--ink-secondary); font-size:0.92rem;">
+                  Biến bản nháp ý tưởng thành trang web hoàn chỉnh, cấu trúc nội dung mạch lạc, chạy mượt cả máy tính lẫn điện thoại.
+                </p>
+              </div>
+              <div class="outcome-learn">
+                <strong>Học được:</strong> Tách Đề bài – Output – Input để AI không tự bịa nội dung thay bạn.
+              </div>
+              <div class="outcome-footer">
+                <a href="#tao-spec" class="outcome-link-text">Dùng khung tạo Spec</a>
+                <a href="#tao-spec" class="btn-circle btn-circle-dark" aria-label="Thử tạo Spec cho Landing Page">→</a>
+              </div>
+            </article>
+
+            <article class="outcome-card">
+              <div>
+                <div class="outcome-top">
+                  <div class="outcome-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 11 12 14 22 4"></polyline>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                  </div>
+                  <span class="outcome-tag">Chặng 2 • 90 phút • Cơ bản</span>
+                </div>
+                <h3 class="h3-card" style="margin-top: 1rem;">Mini-App &amp; Checklist cá nhân</h3>
+                <p style="margin:0; color: var(--ink-secondary); font-size:0.92rem;">
+                  Công cụ phục vụ nhu cầu hằng ngày (tính chi phí, theo dõi thói quen, tạo prompt nhanh) có lưu dữ liệu ngay trên trình duyệt.
+                </p>
+              </div>
+              <div class="outcome-learn">
+                <strong>Học được:</strong> Chia nhỏ tính năng và đặt điểm Check để AI sửa mới không hỏng cũ.
+              </div>
+              <div class="outcome-footer">
+                <a href="#blueprint" class="outcome-link-text">Xem mẫu chia bước</a>
+                <a href="#blueprint" class="btn-circle btn-circle-dark" aria-label="Xem Blueprint chia bước">→</a>
+              </div>
+            </article>
+
+            <article class="outcome-card">
+              <div>
+                <div class="outcome-top">
+                  <div class="outcome-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"></path>
+                    </svg>
+                  </div>
+                  <span class="outcome-tag">Chặng 3 • 2 giờ • Workflow</span>
+                </div>
+                <h3 class="h3-card" style="margin-top: 1rem;">AI Agent đọc tài liệu theo mẫu riêng</h3>
+                <p style="margin:0; color: var(--ink-secondary); font-size:0.92rem;">
+                  Biến AI từ chỗ chỉ "hỏi gì đáp nấy" thành Agent biết đọc file đầu vào, đối chiếu tiêu chuẩn và xuất kết quả đúng định dạng.
+                </p>
+              </div>
+              <div class="outcome-learn">
+                <strong>Học được:</strong> Viết System Prompt và bộ quy tắc kiểm chứng để hạn chế ảo giác.
+              </div>
+              <div class="outcome-footer">
+                <a href="#lo-trinh" class="outcome-link-text">Mở bài Chặng 3</a>
+                <a href="#lo-trinh" class="btn-circle btn-circle-dark" aria-label="Xem Chặng 3">→</a>
+              </div>
+            </article>
+
+            <article class="outcome-card">
+              <div>
+                <div class="outcome-top">
+                  <div class="outcome-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="3"></circle>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                  </div>
+                  <span class="outcome-tag">Chặng 4 • Hệ thống • Deploy</span>
+                </div>
+                <h3 class="h3-card" style="margin-top: 1rem;">Workflow nhiều bước &amp; Đưa lên mạng</h3>
+                <p style="margin:0; color: var(--ink-secondary); font-size:0.92rem;">
+                  Để Agent tự đọc dữ liệu, kiểm lỗi, cập nhật file và báo cáo điểm cần bạn chốt, rồi xuất bản thành link công khai.
+                </p>
+              </div>
+              <div class="outcome-learn">
+                <strong>Học được:</strong> Phân định quyền tự động của Agent và quyền chốt của con người.
+              </div>
+              <div class="outcome-footer">
+                <a href="#phong-cap-cuu" class="outcome-link-text">Checklist bảo mật &amp; lỗi</a>
+                <a href="#phong-cap-cuu" class="btn-circle btn-circle-dark" aria-label="Xem Phòng cấp cứu">→</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. CORE 4-STEP PROCESS (Matching Reference "Our Process" + Torus)
+           =================================================================== -->
+      <section class="section" id="quy-trinh" aria-labelledby="process-heading">
+        <div class="container">
+          <div class="process-grid">
+            <div class="process-visual-box">
+              <img
+                src="assets/process-torus.jpg"
+                alt="Khối torus 3D đen bóng với quỹ đạo ánh sáng cam biểu tượng cho vòng lặp 4 bước"
+                class="process-torus-img"
+                loading="lazy"
+              />
+              <div class="callout-unclear">
+                <h3 class="callout-unclear-title">Mẹo quan trọng nhất: Ô nào mờ, cứ ghi thẳng "chưa rõ"</h3>
+                <p>
+                  Đừng cố bịa cho đầy 4 ô nếu bạn chưa chắc chắn. Ghi thẳng <strong>"chưa rõ"</strong> vào ô đó và yêu cầu AI Agent: <em>"Hãy hỏi lại tôi để làm rõ các ô đang ghi chưa rõ trước khi viết code."</em> Đó là lúc AI trở thành cộng sự tư duy thật sự.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div class="eyebrow">PHƯƠNG PHÁP CỐT LÕI (TỪ QUY-TRINH.MD)</div>
+              <h2 class="h2-section" id="process-heading">
+                Quy trình gọn.<br />
+                Kết quả <span class="text-accent">thật.</span>
+              </h2>
+              <p class="lead">
+                Trước khi mở khung chat với Agent, hãy điền lần lượt 4 câu hỏi dưới đây. Đừng nhảy thẳng vào xin code khi bức tranh còn mờ.
+              </p>
+
+              <div class="process-steps-list">
+                <div class="process-step-item">
+                  <div class="step-num-circle">01</div>
+                  <div>
+                    <h3 class="h3-card" style="margin-bottom:0.25rem;">ĐỀ BÀI — Bài toán cần giải quyết</h3>
+                    <p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);">
+                      Đừng bắt đầu bằng tên công nghệ. Hãy bắt đầu bằng vấn đề thật: sản phẩm này giải quyết phiền toái gì cho ai?
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step-item">
+                  <div class="step-num-circle">02</div>
+                  <div>
+                    <h3 class="h3-card" style="margin-bottom:0.25rem;">OUTPUT — Cái đích gồm những phần nào?</h3>
+                    <p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);">
+                      Liệt kê rõ các đầu ra bạn muốn nhìn thấy (VD: file nội dung, 1 trang web, form tạo spec, checklist lỗi).
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step-item">
+                  <div class="step-num-circle">03</div>
+                  <div>
+                    <h3 class="h3-card" style="margin-bottom:0.25rem;">INPUT — Thông tin CHỈ BẠN BIẾT</h3>
+                    <p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);">
+                      Gu thẩm mỹ, giọng văn, giới hạn kỹ thuật, quyết định riêng của bạn — những thứ Agent không thể tự đoán.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="process-step-item">
+                  <div class="step-num-circle">04</div>
+                  <div>
+                    <h3 class="h3-card" style="margin-bottom:0.25rem;">TRIỂN KHAI &amp; CHECK — Làm tới đâu, kiểm tới đó</h3>
+                    <p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);">
+                      Chia làm 3–5 bước nhỏ. Chưa qua <strong>Check</strong> của bước 1 thì tuyệt đối chưa sang bước 2.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comparison Strip -->
+          <div class="compare-strip" aria-label="Phân biệt Chat AI, Vibe Coding và AI Agent">
+            <div class="compare-card">
+              <span class="compare-badge">Chat AI</span>
+              <h3 class="h3-card">Hỏi – Đáp</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Bạn hỏi, AI trả lời chữ. Mọi việc copy, dán, sửa file và kiểm tra lỗi vẫn do bạn tự xoay xở bằng tay.
+              </p>
+            </div>
+            <div class="compare-card">
+              <span class="compare-badge">Vibe Coding</span>
+              <h3 class="h3-card">Mô tả – Tạo sản phẩm</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Dùng ngôn ngữ tự nhiên để dẫn dắt AI viết code, dựng giao diện và chỉnh sửa trực tiếp trên dự án thật.
+              </p>
+            </div>
+            <div class="compare-card is-featured">
+              <span class="compare-badge">AI Agent</span>
+              <h3 class="h3-card">Giao mục tiêu – Tự phối hợp</h3>
+              <p style="margin:0; font-size:0.9rem;">
+                AI có ngữ cảnh, công cụ đọc/ghi file, chạy lệnh và vòng lặp tự kiểm tra để hoàn thành chuỗi việc hướng tới đích bạn chốt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. INTERACTIVE LEARNING ROADMAP (4 Stages + localStorage)
+           =================================================================== -->
+      <section class="section" id="lo-trinh" aria-labelledby="roadmap-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">LỘ TRÌNH TỰ HỌC</div>
+              <h2 class="h2-section" id="roadmap-heading">
+                Đi từng chặng chắc chắn — <span class="text-accent">không nhảy cóc.</span>
+              </h2>
+            </div>
+            <p class="lead">
+              Mỗi chặng chỉ cần 1–2 buổi tối thực hành. Tick vào ô bên dưới để tự lưu tiến độ ngay trên trình duyệt của bạn.
+            </p>
+          </div>
+
+          <div class="roadmap-wrapper">
+            <div class="roadmap-topbar">
+              <div>
+                <strong>Tiến độ tự học của bạn</strong>
+                <div style="font-size:0.84rem; color:var(--ink-muted);">Tự động lưu trên trình duyệt (không cần tài khoản)</div>
+              </div>
+              <div class="progress-pill">
+                <div class="progress-bar-track" aria-hidden="true">
+                  <div class="progress-bar-fill" id="roadmapProgressBar"></div>
+                </div>
+                <span id="roadmapProgressText">0/12 bước (0%)</span>
+              </div>
+            </div>
+
+            <div class="roadmap-tabs" role="tablist" aria-label="Các chặng học">
+              <button class="roadmap-tab is-active" type="button" role="tab" aria-selected="true" data-stage="1">
+                <span class="roadmap-tab-kicker"><span>CHẶNG 01</span><span>2–3h</span></span>
+                <span class="roadmap-tab-title">Làm chủ Ngữ cảnh &amp; Spec</span>
+              </button>
+              <button class="roadmap-tab" type="button" role="tab" aria-selected="false" data-stage="2">
+                <span class="roadmap-tab-kicker"><span>CHẶNG 02</span><span>4–6h</span></span>
+                <span class="roadmap-tab-title">Vibe Coding có kỷ luật</span>
+              </button>
+              <button class="roadmap-tab" type="button" role="tab" aria-selected="false" data-stage="3">
+                <span class="roadmap-tab-kicker"><span>CHẶNG 03</span><span>5–7h</span></span>
+                <span class="roadmap-tab-title">Giải phẫu AI Agent</span>
+              </button>
+              <button class="roadmap-tab" type="button" role="tab" aria-selected="false" data-stage="4">
+                <span class="roadmap-tab-kicker"><span>CHẶNG 04</span><span>3–4h</span></span>
+                <span class="roadmap-tab-title">Xuất bản &amp; Kiểm thử</span>
+              </button>
+            </div>
+
+            <!-- Stage 1 -->
+            <div class="roadmap-panel is-active" data-stage="1">
+              <div>
+                <h3 class="h3-card">Chặng 1: Nói cho AI hiểu đúng ngay lần đầu</h3>
+                <p style="margin:0; color:var(--ink-secondary);">
+                  Thoát khỏi cảnh "nói một đằng, AI làm một nẻo" bằng cách phân tách rõ Output và Input riêng trước khi mở IDE.
+                </p>
+                <div class="checklist-items">
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s1-1" />
+                    <span>Phân biệt được mong muốn mơ hồ với Output nhìn thấy được.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s1-2" />
+                    <span>Điền thành thạo mẫu Quy trình 4 bước (biết đánh dấu chỗ "chưa rõ").</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s1-3" />
+                    <span>Thực hành kỹ thuật yêu cầu AI hỏi ngược tối đa 5 câu để chốt lỗ hổng.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="stage-outcome-box">
+                <span class="stage-meta-pill">Bài tốt nghiệp Chặng 1</span>
+                <h4 class="h3-card">1 bản Spec 4 bước cho ý tưởng riêng</h4>
+                <p style="margin:0 0 1.15rem; font-size:0.9rem; color:var(--ink-secondary);">
+                  Trước khi sang Chặng 2, bạn cần tự viết được 1 file <code>Quy-trinh.md</code> rõ ràng mà một người lạ đọc vào cũng hiểu bạn muốn xây gì.
+                </p>
+                <a href="#tao-spec" class="btn btn-dark">Mở trình tạo Spec để thực hành →</a>
+              </div>
+            </div>
+
+            <!-- Stage 2 -->
+            <div class="roadmap-panel" data-stage="2">
+              <div>
+                <h3 class="h3-card">Chặng 2: Vibe Coding có kỷ luật</h3>
+                <p style="margin:0; color:var(--ink-secondary);">
+                  Làm ra giao diện và tính năng chạy thật mà không phá hỏng cấu trúc dự án mỗi lần chỉnh sửa.
+                </p>
+                <div class="checklist-items">
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s2-1" />
+                    <span>Làm quen IDE có Agent, cây thư mục dự án và cách mở xem trên trình duyệt.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s2-2" />
+                    <span>Chia nhỏ từng tính năng và đặt tiêu chí Check cụ thể cho từng bước.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s2-3" />
+                    <span>Biết 3 lệnh Git sinh tồn (<code>status</code>, <code>commit</code>, khôi phục) trước khi cho AI sửa lớn.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="stage-outcome-box">
+                <span class="stage-meta-pill">Bài tốt nghiệp Chặng 2</span>
+                <h4 class="h3-card">1 Mini-App hoặc Landing Page chạy mượt</h4>
+                <p style="margin:0 0 1.15rem; font-size:0.9rem; color:var(--ink-secondary);">
+                  Mọi nút bấm đều có tác dụng thật, giao diện gọn trên điện thoại và có ít nhất 3 mốc lưu Git an toàn.
+                </p>
+                <a href="#blueprint" class="btn btn-dark">Lấy Blueprint thêm tính năng →</a>
+              </div>
+            </div>
+
+            <!-- Stage 3 -->
+            <div class="roadmap-panel" data-stage="3">
+              <div>
+                <h3 class="h3-card">Chặng 3: Xây dựng &amp; Điều phối AI Agent</h3>
+                <p style="margin:0; color:var(--ink-secondary);">
+                  Hiểu cách Agent suy nghĩ, đọc tài liệu, dùng công cụ (Tools/MCP) và giữ luật chơi xuyên suốt nhiều bước.
+                </p>
+                <div class="checklist-items">
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s3-1" />
+                    <span>Nắm 4 mảnh ghép của Agent: Vai trò + Ngữ cảnh + Công cụ + Vòng lặp kiểm chứng.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s3-2" />
+                    <span>Biết tạo file quy tắc dự án để Agent không quên phong cách và ràng buộc của bạn.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s3-3" />
+                    <span>Biết khi nào nên tách 1 việc lớn thành các Agent nhỏ chuyên biệt (tạo ảnh, viết code, kiểm tra).</span>
+                  </label>
+                </div>
+              </div>
+              <div class="stage-outcome-box">
+                <span class="stage-meta-pill">Bài tốt nghiệp Chặng 3</span>
+                <h4 class="h3-card">1 Workflow Agent tự kiểm tra kết quả</h4>
+                <p style="margin:0 0 1.15rem; font-size:0.9rem; color:var(--ink-secondary);">
+                  Thiết lập được luồng Agent tự đối chiếu sản phẩm với checklist của bạn và báo cáo lỗi trước khi bạn nghiệm thu.
+                </p>
+                <a href="#phong-cap-cuu" class="btn btn-dark">Xem cách xử lý lỗi Agent →</a>
+              </div>
+            </div>
+
+            <!-- Stage 4 -->
+            <div class="roadmap-panel" data-stage="4">
+              <div>
+                <h3 class="h3-card">Chặng 4: Đưa lên mạng &amp; Kiểm soát chất lượng</h3>
+                <p style="margin:0; color:var(--ink-secondary);">
+                  Sản phẩm không nằm chết trên máy cá nhân — bạn tự tin gửi đường link cho người thật dùng thử.
+                </p>
+                <div class="checklist-items">
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s4-1" />
+                    <span>Kiểm tra giao diện trên chiều ngang điện thoại (375px) và các nút/link hỏng.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s4-2" />
+                    <span>Rà soát bảo mật cơ bản: không lộ API key ở code giao diện, xử lý dữ liệu rỗng.</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="roadmap-check" data-id="s4-3" />
+                    <span>Deploy lên hosting tĩnh miễn phí và gửi cho ít nhất 3 người dùng thật góp ý.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="stage-outcome-box">
+                <span class="stage-meta-pill">Bài tốt nghiệp Chặng 4</span>
+                <h4 class="h3-card">1 đường link công khai chạy ổn định</h4>
+                <p style="margin:0 0 1.15rem; font-size:0.9rem; color:var(--ink-secondary);">
+                  Chúc mừng — bạn đã đi trọn vòng đời một sản phẩm web từ bản Spec 4 bước tới tay người dùng cuối.
+                </p>
+                <a href="#blueprint" class="btn btn-dark">Copy Checklist nghiệm thu →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           7. BLUEPRINT & PROMPT LIBRARY
+           =================================================================== -->
+      <section class="section" id="blueprint" aria-labelledby="blueprint-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">ĐỒ NGHỀ DÙNG NGAY</div>
+              <h2 class="h2-section" id="blueprint-heading">
+                Thư viện Blueprint — <span class="text-accent">Copy, thay phần của bạn, chạy ngay.</span>
+              </h2>
+            </div>
+            <p class="lead">
+              Các phần tô màu cam trong <code>[ngoặc vuông]</code> là thông tin riêng bạn cần thay trước khi gửi cho Agent.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Lọc mẫu theo nhu cầu">
+            <button class="filter-btn is-active" type="button" data-filter="all">Tất cả (4)</button>
+            <button class="filter-btn" type="button" data-filter="web">Làm Web</button>
+            <button class="filter-btn" type="button" data-filter="tool">Làm Công cụ</button>
+            <button class="filter-btn" type="button" data-filter="agent">Thiết kế AI Agent</button>
+            <button class="filter-btn" type="button" data-filter="debug">Sửa lỗi &amp; Kiểm tra</button>
+          </div>
+
+          <div class="blueprint-grid">
+            <article class="blueprint-card" data-category="web">
+              <div class="blueprint-head">
+                <div>
+                  <span class="blueprint-cat">Làm Web • Khởi tạo</span>
+                  <h3 class="h3-card" style="margin-top:0.25rem;">1. Khởi tạo dự án chống AI đoán bừa</h3>
+                </div>
+                <button class="btn btn-outline copy-blueprint-btn" type="button" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Copy</button>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">
+                Dùng khi mở phiên làm việc đầu tiên để buộc Agent làm rõ phần mơ hồ trước khi viết code.
+              </p>
+              <pre class="blueprint-code">Tôi muốn làm: <span class="placeholder-token">[Mô tả bài toán trong 2-3 câu]</span>.
+Output tôi cần ở phiên này gồm:
+1. <span class="placeholder-token">[Phần 1]</span>
+2. <span class="placeholder-token">[Phần 2]</span>
+
+Thông tin riêng của tôi (không tự suy diễn):
+- Đối tượng sử dụng: <span class="placeholder-token">[Ai dùng?]</span>
+- Phong cách / Ràng buộc: <span class="placeholder-token">[Đơn giản / Nhanh / Không dùng thư viện nặng...]</span>
+- Chỗ tôi ghi "chưa rõ": <span class="placeholder-token">[Liệt kê nếu có]</span>
+
+Yêu cầu trước khi viết code:
+Đọc kỹ 4 mục trên. Nếu có điểm nào mơ hồ, hãy hỏi lại tối đa 5 câu để chốt rõ trước. Sau đó đề xuất kế hoạch từng bước kèm Check.</pre>
+            </article>
+
+            <article class="blueprint-card" data-category="tool">
+              <div class="blueprint-head">
+                <div>
+                  <span class="blueprint-cat">Làm Công cụ • Mở rộng</span>
+                  <h3 class="h3-card" style="margin-top:0.25rem;">2. Thêm tính năng mới không hỏng phần cũ</h3>
+                </div>
+                <button class="btn btn-outline copy-blueprint-btn" type="button" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Copy</button>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">
+                Dùng khi dự án đã chạy ổn và bạn muốn bổ sung tính năng nhỏ một cách an toàn.
+              </p>
+              <pre class="blueprint-code">Chúng ta sẽ thêm tính năng: <span class="placeholder-token">[Tên tính năng]</span>.
+Chỉ làm phần này, KHÔNG tự ý sửa lại giao diện hoặc cấu trúc các phần không liên quan.
+Hãy thực hiện theo 3 bước:
+- Bước 1: Nêu ngắn gọn những file nào cần sửa và vì sao.
+- Bước 2: Triển khai code sạch, giữ nguyên các phần đang chạy ổn.
+- Bước 3: Tự kiểm tra lại và chỉ cho tôi cách test trên trình duyệt để xác nhận chạy đúng.</pre>
+            </article>
+
+            <article class="blueprint-card" data-category="debug">
+              <div class="blueprint-head">
+                <div>
+                  <span class="blueprint-cat">Sửa lỗi &amp; Kiểm tra • Phanh gấp</span>
+                  <h3 class="h3-card" style="margin-top:0.25rem;">3. Lệnh "Phanh gấp" khi AI sửa vòng quanh</h3>
+                </div>
+                <button class="btn btn-outline copy-blueprint-btn" type="button" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Copy</button>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">
+                Dùng ngay khi AI đã sửa 2–3 lượt mà lỗi vẫn còn hoặc phát sinh lỗi mới.
+              </p>
+              <pre class="blueprint-code">Dừng việc viết lại code ngay lập tức.
+Lỗi vẫn chưa hết và tôi không muốn sửa mò thêm nữa. Hãy làm 3 việc sau:
+1. Tóm tắt nguyên nhân gốc rễ dựa trên bằng chứng thực tế bạn quan sát được (không đoán).
+2. Liệt kê tối đa 2 giả thuyết khả dĩ nhất và cách kiểm chứng từng giả thuyết.
+3. Đề xuất phương án sửa tối giản nhất kèm cách Check để chắc chắn không ảnh hưởng phần khác. Chờ tôi đồng ý rồi mới sửa.</pre>
+            </article>
+
+            <article class="blueprint-card" data-category="agent">
+              <div class="blueprint-head">
+                <div>
+                  <span class="blueprint-cat">Thiết kế AI Agent • Nghiệm thu</span>
+                  <h3 class="h3-card" style="margin-top:0.25rem;">4. Đóng vai Kỹ sư kiểm thử trước khi xuất bản</h3>
+                </div>
+                <button class="btn btn-outline copy-blueprint-btn" type="button" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Copy</button>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">
+                Giao cho Agent tự kiểm tra chéo toàn bộ dự án trước khi bạn đưa link lên mạng.
+              </p>
+              <pre class="blueprint-code">Hãy đóng vai một kỹ sư kiểm thử khó tính và rà soát toàn bộ dự án này theo 5 tiêu chí:
+1. Có nút bấm, link hoặc form nào bị chết / không phản hồi không?
+2. Giao diện trên màn hình điện thoại (375px) có bị tràn ngang hay đè chữ không?
+3. Có thông tin nhạy cảm hoặc API key nào đang lộ trong code trình duyệt không?
+4. Nếu người dùng nhập dữ liệu rỗng hoặc quá dài thì trang xử lý ra sao?
+5. Báo cáo rõ lỗi tìm thấy theo mức độ: Nghiêm trọng / Nên sửa / Gợi ý thêm.</pre>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           8. INTERACTIVE SPEC BUILDER (4-Step Live Tool)
+           =================================================================== -->
+      <section class="section" id="tao-spec" aria-labelledby="builder-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">THỬ NGAY TRÊN TRANG</div>
+              <h2 class="h2-section" id="builder-heading">
+                Trình tạo Quy trình 4 bước <span class="text-accent">trong 2 phút.</span>
+              </h2>
+            </div>
+            <p class="lead">
+              Điền ý tưởng của bạn vào 4 ô bên trái. Hệ thống ghép ngay thành bản Markdown chuẩn giống <code>Quy-trinh (1).md</code> để copy hoặc tải về.
+            </p>
+          </div>
+
+          <div class="builder-shell">
+            <form class="builder-form-card" onsubmit="return false;">
+              <div class="builder-quick-actions">
+                <strong style="font-size:0.94rem;">Điền theo thứ tự ① → ④</strong>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                  <button class="btn btn-outline" type="button" id="btnFillSample" style="padding:0.45rem 0.9rem; font-size:0.82rem;">
+                    Điền ví dụ mẫu
+                  </button>
+                  <button class="btn btn-ghost" type="button" id="btnClearSpec" style="font-size:0.82rem;">
+                    Xóa làm lại
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="specProblem">1. ĐỀ BÀI — Bài toán cần giải quyết</label>
+                  <button class="chip-unclear" type="button" data-target="specProblem">+ Ghi "chưa rõ"</button>
+                </div>
+                <textarea id="specProblem" placeholder="VD: Tạo một trang web tổng hợp công thức nấu ăn nhanh dưới 15 phút từ nguyên liệu có sẵn trong tủ lạnh."></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="specOutput">2. OUTPUT — Cái đích gồm những phần nào?</label>
+                  <button class="chip-unclear" type="button" data-target="specOutput">+ Ghi "chưa rõ"</button>
+                </div>
+                <textarea id="specOutput" placeholder="VD: 1. Ô nhập nguyên liệu; 2. Danh sách món gợi ý; 3. Thẻ chi tiết cách làm; 4. Nút lưu món yêu thích."></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="specInput">3. INPUT — Thông tin CHỈ BẠN BIẾT</label>
+                  <button class="chip-unclear" type="button" data-target="specInput">+ Ghi "chưa rõ"</button>
+                </div>
+                <textarea id="specInput" placeholder="VD: Giao diện sáng sạch, chữ to dễ đọc khi đứng bếp; chưa cần đăng nhập; chưa rõ cách chấm điểm gợi ý món."></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="specSteps">4. CÁC BƯỚC TRIỂN KHAI &amp; CHECK</label>
+                  <button class="chip-unclear" type="button" data-target="specSteps">+ Ghi "chưa rõ"</button>
+                </div>
+                <textarea id="specSteps" placeholder="VD: 1. Dựng dữ liệu 12 món -> Check 1: hiển thị đủ 12 món. 2. Làm tìm kiếm -> Check 2: gõ 'trứng' ra đúng món."></textarea>
+              </div>
+            </form>
+
+            <div class="builder-preview-card">
+              <div class="preview-header">
+                <div class="preview-title">
+                  <span class="preview-dot" aria-hidden="true"></span>
+                  <span>Bản Quy trình sẵn sàng gửi AI Agent</span>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-on-dark-muted);">Quy-trinh.md</span>
+              </div>
+
+              <pre class="preview-output" id="specPreview" aria-live="polite"></pre>
+
+              <div class="preview-actions">
+                <button class="btn btn-primary" type="button" id="btnCopySpec">Copy toàn bộ</button>
+                <button class="btn btn-outline" type="button" id="btnDownloadSpec" style="border-color:rgba(255,255,255,0.28); color:#FFFFFF;">
+                  Tải file Quy-trinh.md
+                </button>
+              </div>
+              <p class="preview-note">
+                Mẹo: Bản nháp của bạn tự động được lưu tạm trên trình duyệt. Ô nào chưa chắc, cứ bấm <em>+ Ghi "chưa rõ"</em> để Agent hỏi lại bạn trước khi code.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           9. TROUBLESHOOTING ("Phòng cấp cứu")
+           =================================================================== -->
+      <section class="section" id="phong-cap-cuu" aria-labelledby="rescue-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">PHÒNG CẤP CỨU VIBE CODING</div>
+              <h2 class="h2-section" id="rescue-heading">
+                6 tình huống kẹt cứng — và cách thoát trong <span class="text-accent">3 phút.</span>
+              </h2>
+            </div>
+            <p class="lead">
+              Khi Vibe Coding bị gãy giữa chừng, vấn đề hiếm khi nằm ở việc "AI kém". Thường là do cách chúng ta đang phối hợp với nó.
+            </p>
+          </div>
+
+          <div class="rescue-grid">
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 01</div>
+              <h3 class="h3-card">AI sửa lỗi A xong thì tính năng B tự dưng hỏng</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> Yêu cầu quá rộng hoặc không khóa phạm vi các phần đang chạy ổn.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Quay lại mốc Git an toàn gần nhất, rồi ra lệnh: <em>"Chỉ sửa file X để hết lỗi A, tuyệt đối không đổi cấu trúc của B."</em></div>
+              </div>
+            </article>
+
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 02</div>
+              <h3 class="h3-card">Giao diện trông rất đẹp nhưng bấm nút không tác dụng</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> AI mới làm phần "vỏ" minh họa chứ chưa nối logic xử lý hoặc lưu trữ thật.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Hỏi thẳng: <em>"Nút này đang nối hàm xử lý thật hay chỉ là giao diện tĩnh? Hãy nối logic thật và chỉ tôi cách kiểm chứng."</em></div>
+              </div>
+            </article>
+
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 03</div>
+              <h3 class="h3-card">Càng chat dài, AI càng quên yêu cầu ban đầu</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> Ngữ cảnh bị pha loãng bởi hàng chục lần sửa vụn và log lỗi dài.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Chốt lại những gì đã xong vào file Spec ngắn, mở cuộc trò chuyện mới sạch sẽ và đưa file đó làm đầu vào.</div>
+              </div>
+            </article>
+
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 04</div>
+              <h3 class="h3-card">AI khẳng định "đã sửa xong" nhưng mở lên vẫn lỗi</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> AI chỉ sửa theo suy đoán trong đầu mà chưa tự chạy thử hay kiểm tra lại.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Không tin lời xác nhận suông. Yêu cầu AI đưa bằng chứng kiểm tra (kết quả chạy lệnh hoặc bước bạn tự test lại).</div>
+              </div>
+            </article>
+
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 05</div>
+              <h3 class="h3-card">Mất cả buổi tối vì nhồi quá nhiều tính năng vào bản đầu</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> Chưa chốt Output tối thiểu ở bước 2; thấy AI làm nhanh nên tiện miệng xin thêm.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Cắt xuống còn đúng 1 luồng cốt lõi chạy thông suốt. Hoàn thành và Check xong bản v1 rồi mới mở rộng v2.</div>
+              </div>
+            </article>
+
+            <article class="rescue-card">
+              <div class="rescue-num">TÌNH HUỐNG 06</div>
+              <h3 class="h3-card">Sợ sản phẩm bị hở dữ liệu hoặc lộ khóa API</h3>
+              <div class="rescue-block">
+                <div><strong>Nguyên nhân:</strong> Dán thẳng API key vào code giao diện phía trình duyệt để chạy cho nhanh.</div>
+                <div class="rescue-fix"><strong>Cách xử lý:</strong> Luôn giữ khóa bí mật ở phía máy chủ hoặc biến môi trường (<code>.env</code>), và chạy checklist kiểm tra bảo mật trước khi deploy.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           10. TECH STACK GUIDE + CASE STUDY (BEFORE & AFTER)
+           =================================================================== -->
+      <section class="section" aria-labelledby="stack-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">BẢN ĐỒ CÔNG CỤ</div>
+              <h2 class="h2-section" id="stack-heading">
+                Chọn đúng đồ nghề theo đúng việc — <span class="text-accent">đừng chạy theo tin đồn.</span>
+              </h2>
+            </div>
+            <span class="outcome-tag" style="padding:0.45rem 0.9rem;">Cập nhật lần cuối: Tháng 12/2026</span>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-card">
+              <span class="stack-card-num">NHÓM 01</span>
+              <h3 class="h3-card">Khởi tạo ý tưởng &amp; Viết Spec</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Biến suy nghĩ lộn xộn thành bản Đề bài – Output – Input rõ ràng trước khi chạm vào code. Phù hợp cho mọi cấp độ.
+              </p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-card-num">NHÓM 02</span>
+              <h3 class="h3-card">IDE có AI Agent</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Nơi Agent đọc toàn bộ thư mục dự án, tạo file, sửa code và chạy kiểm tra cùng bạn để làm chủ mã nguồn.
+              </p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-card-num">NHÓM 03</span>
+              <h3 class="h3-card">Tạo giao diện nhanh</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Sinh nhanh bản mẫu UI để kiểm chứng ý tưởng trong vài phút. Khi cần logic phức tạp, hãy đưa về IDE để kiểm soát từng bước.
+              </p>
+            </div>
+            <div class="stack-card">
+              <span class="stack-card-num">NHÓM 04</span>
+              <h3 class="h3-card">Git &amp; Hosting miễn phí</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
+                Lưu lịch sử từng phiên bản an toàn và xuất bản trang web ra đường link thật để mọi người truy cập được ngay.
+              </p>
+            </div>
+          </div>
+
+          <!-- Case Study Before & After -->
+          <div class="case-box">
+            <div class="eyebrow">NHẬT KÝ THỰC CHIẾN • TRƯỚC &amp; SAU</div>
+            <h3 class="h2-section" style="font-size:clamp(1.45rem, 2.5vw, 2.05rem);">
+              Chuyện gì xảy ra khi đổi từ "gõ đại 1 câu" sang "điền đúng 4 bước"?
+            </h3>
+            <p class="lead">Bài toán thực tế: Tự dựng một trang web học AI Agent &amp; Vibe Coding.</p>
+
+            <div class="case-grid">
+              <div class="case-col">
+                <span class="case-label">Lần 1 • Làm theo cảm tính</span>
+                <p style="margin:0 0 0.75rem;">
+                  <strong>Cách làm:</strong> Ra lệnh thẳng cho AI: <em>"Hãy tạo cho tôi trang web học Vibe Coding chuyên nghiệp."</em>
+                </p>
+                <p style="margin:0; color:var(--ink-secondary);">
+                  <strong>Kết quả:</strong> Trang ra giao diện tối màu lấp lánh nhưng chữ sáo rỗng, phần nào cũng giống quảng cáo. Người đọc vào 10 giây là thoát vì không biết bấm vào đâu để học.
+                </p>
+              </div>
+
+              <div class="case-col is-after">
+                <span class="case-label">Lần 2 • Áp dụng Quy trình 4 bước</span>
+                <p style="margin:0 0 0.75rem;">
+                  <strong>Cách làm:</strong> Dành 10 phút điền đủ 4 ô: Đề bài là gỡ sự mông lung; Output gồm Lộ trình + Kho mẫu + Phòng cấp cứu + Trình tạo Spec; Input là giọng văn thẳng thắn; Chia bước kèm Check.
+                </p>
+                <p style="margin:0;">
+                  <strong>Kết quả:</strong> Cấu trúc nội dung mạch lạc, có công cụ tương tác thật và người đọc hiểu ngay bước tiếp theo cần làm gì.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           11. MINI GLOSSARY & FAQ
+           =================================================================== -->
+      <section class="section" id="tu-dien-faq" aria-labelledby="glossary-heading">
+        <div class="container glossary-faq-grid">
+          <div>
+            <div class="eyebrow">TỪ ĐIỂN TỐI GIẢN</div>
+            <h2 class="h2-section" id="glossary-heading" style="font-size:clamp(1.6rem, 2.5vw, 2.15rem);">
+              7 thuật ngữ cốt lõi giải thích bằng <span class="text-accent">1 câu bình dân.</span>
+            </h2>
+            <div class="glossary-list" style="margin-top:1.5rem;">
+              <div class="glossary-item">
+                <div class="glossary-term">Context (Ngữ cảnh)</div>
+                <p class="glossary-desc">Toàn bộ thông tin bạn đưa cho AI đọc để hiểu bạn là ai, đang làm gì và phải tuân theo luật nào — giống bản brief đưa cho cộng sự mới.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Vibe Coding</div>
+                <p class="glossary-desc">Làm phần mềm bằng cách mô tả ý muốn và dẫn dắt AI viết code, thay vì tự gõ từng dòng cú pháp từ đầu.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">AI Agent</div>
+                <p class="glossary-desc">Hệ thống AI không chỉ trả lời chữ mà còn biết dùng công cụ (đọc file, tìm kiếm, chạy lệnh) và tự kiểm tra để hoàn thành mục tiêu nhiều bước.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">MCP (Model Context Protocol)</div>
+                <p class="glossary-desc">Cổng kết nối chuẩn giúp AI Agent cắm vào dữ liệu và công cụ bên ngoài (file máy tính, database, trình duyệt) gọn gàng.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Localhost</div>
+                <p class="glossary-desc">Địa chỉ chạy thử trang web ngay trên máy tính cá nhân của bạn — chỉ mình bạn nhìn thấy trước khi đưa lên mạng.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Git / Commit</div>
+                <p class="glossary-desc">Nút "lưu game" cho code. Trước khi cho AI sửa lớn, hãy lưu lại 1 mốc; có sự cố chỉ cần quay ngược thời gian trong 1 giây.</p>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Deploy</div>
+                <p class="glossary-desc">Đưa trang web từ máy cá nhân lên máy chủ để có đường link công khai cho mọi người truy cập.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">CÂU HỎI THƯỜNG GẶP</div>
+            <h2 class="h2-section" style="font-size:clamp(1.6rem, 2.5vw, 2.15rem);">
+              Giải đáp nhanh cho người <span class="text-accent">mới bắt đầu.</span>
+            </h2>
+            <div class="faq-list" style="margin-top:1.5rem;">
+              <div class="faq-item is-open">
+                <button class="faq-trigger" type="button" aria-expanded="true">
+                  <span>Tôi hoàn toàn không biết lập trình thì có tự học được không?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-body">
+                  Được, miễn là bạn sẵn sàng học cách diễn đạt rõ vấn đề và kiểm tra từng bước nhỏ. Bạn không cần thuộc cú pháp code, nhưng cần hiểu logic đầu vào – đầu ra và biết đặt câu hỏi kiểm chứng kết quả.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>Tôi cần bắt đầu với công cụ nào để đỡ tốn tiền nhất?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-body">
+                  Hãy bắt đầu bằng việc luyện viết Spec 4 bước trên trình chat AI miễn phí kết hợp trình duyệt và trình soạn thảo miễn phí. Chỉ nâng cấp gói trả phí khi bạn thực sự làm dự án hằng ngày và chạm giới hạn lượt dùng.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>Tại sao trang web nhấn mạnh việc viết tay trước khi dùng AI?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-body">
+                  Vì AI khuếch đại tốc độ tư duy của bạn: nếu đề bài của bạn rõ, AI giúp bạn nhanh gấp 10 lần; nếu đề bài của bạn mờ, AI sẽ tạo ra lỗi nhanh gấp 10 lần.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false">
+                  <span>Làm sao biết mình đang tiến bộ chứ không chỉ phụ thuộc vào AI?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-body">
+                  Dấu hiệu rõ nhất là: bạn bắt đầu nhìn ra lỗi nằm ở bước nào trước khi hỏi AI, biết chia việc nhỏ hơn để tránh vỡ cấu trúc, và sản phẩm chạy ổn định chứ không còn "hên xui" mỗi lần sửa.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           12. CLOSING DARK CTA BANNER (Signature Reference Style)
+           =================================================================== -->
+      <section class="closing-cta-section" aria-label="Bắt đầu thực hành">
+        <div class="container">
+          <div class="closing-banner">
+            <div class="closing-copy">
+              <h2>Đừng đợi hiểu hết mọi khái niệm <span class="text-accent">mới bắt đầu.</span></h2>
+              <p>
+                Chọn một bài toán nhỏ nhất bạn muốn giải quyết tuần này. Mở Trình tạo Quy trình, điền thật 4 bước — chỗ nào chưa rõ, cứ ghi thẳng "chưa rõ" — và bắt đầu phiên Vibe Coding đầu tiên có kiểm soát.
+              </p>
+            </div>
+            <div class="closing-actions">
+              <a href="#tao-spec" class="btn btn-primary">Mở Trình tạo Quy trình →</a>
+              <a href="#lo-trinh" class="btn btn-outline" style="border-color:rgba(255,255,255,0.24); color:#FFFFFF;">Xem Chặng 1</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a href="#top" class="brand">
+            <span class="brand-mark"><span>VA</span></span>
+            <span>
+              VibeAgent Lab
+              <span class="brand-sub">Tự học AI Agent &amp; Vibe Coding</span>
+            </span>
+          </a>
+
+          <div class="footer-links">
+            <a href="#lo-trinh">Lộ trình 4 chặng</a>
+            <a href="#quy-trinh">Quy trình 4 bước</a>
+            <a href="#blueprint">Kho Blueprint</a>
+            <a href="#tao-spec">Trình tạo Spec</a>
+            <a href="#phong-cap-cuu">Phòng cấp cứu</a>
+          </div>
+
+          <div class="footer-socials" aria-label="Liên kết nhanh">
+            <a href="#tao-spec" class="btn-circle" title="Tạo file Quy-trinh.md" aria-label="Tạo file Quy-trinh.md">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </a>
+            <a href="#blueprint" class="btn-circle" title="Kho Blueprint" aria-label="Kho Blueprint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </a>
+            <a href="#tu-dien-faq" class="btn-circle" title="Từ điển & FAQ" aria-label="Từ điển và FAQ">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 VibeAgent Lab. Nội dung thực hành cập nhật tháng 12/2026.</span>
+          <span class="footer-motto">Nhìn rõ • Viết thật • Kiểm chứng</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
